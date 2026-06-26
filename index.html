@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUSL Past Papers Hub</title>
+    <!-- Bootstrap CSS for Beautiful Styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Header / Nav -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">📚 OUSL Past Paper Hub</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-center">
+                <h2>Find Your Past Papers Easily</h2>
+                <p class="text-muted">Enter Course Code or Course Name to search.</p>
+                
+                <!-- Search Bar -->
+                <input type="text" id="searchInput" class="form-control form-control-lg my-4" placeholder="Ex: EEI3346 or Programming...">
+                
+                <!-- Results Table -->
+                <div class="table-responsive bg-white shadow-sm rounded">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Year</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="papersTable">
+                            <!-- Data will be loaded here via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Search Functionality -->
+    <script>
+        // 1. මෙතන තමයි ඔයාගේ Past Papers වල විස්තර දාන්නේ (Sample Data)
+        const pastPapers = [
+            { code: "EEI3346", name: "Fundamental Programming", year: "2023", link: "https://drive.google.com/your-share-link-1" },
+            { code: "EEI3346", name: "Fundamental Programming", year: "2022", link: "https://drive.google.com/your-share-link-2" },
+            { code: "MCU4201", name: "Web Technology", year: "2023", link: "https://drive.google.com/your-share-link-3" }
+        ];
+
+        const searchInput = document.getElementById('searchInput');
+        const papersTable = document.getElementById('papersTable');
+
+        // Function to display papers
+        function displayPapers(papers) {
+            papersTable.innerHTML = "";
+            if(papers.length === 0) {
+                papersTable.innerHTML = `<tr><td colspan="4" class="text-center text-danger">No papers found!</td></tr>`;
+                return;
+            }
+            
+            papers.forEach(paper => {
+                papersTable.innerHTML += `
+                    <tr>
+                        <td><strong>${paper.code}</strong></td>
+                        <td>${paper.name}</td>
+                        <td><span class="badge bg-secondary">${paper.year}</span></td>
+                        <td><a href="${paper.link}" target="_blank" class="btn btn-sm btn-success">Download PDF</a></td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Initial load
+        displayPapers(pastPapers);
+
+        // Search logic
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = pastPapers.filter(paper => 
+                paper.code.toLowerCase().includes(term) || 
+                paper.name.toLowerCase().includes(term)
+            );
+            displayPapers(filtered);
+        });
+    </script>
+</body>
+</html>
